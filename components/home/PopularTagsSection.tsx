@@ -22,6 +22,7 @@ export default function PopularTagsSection() {
             <Link
               key={tag}
               href={`${routes.inventory}?keyword=${encodeURIComponent(tag)}`}
+              rel="nofollow"
               className="inline-flex items-center px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-500 hover:text-teal-600 hover:bg-teal-50 transition-colors"
             >
               {tag}

@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
     const pageRaw = parseInt(searchParams.get("page") || "1", 10);
     const limitRaw = parseInt(searchParams.get("limit") || "12", 10);
     const page = Number.isFinite(pageRaw) && pageRaw >= 1 ? pageRaw : 1;
-    const limit = Number.isFinite(limitRaw) ? Math.min(50, Math.max(1, limitRaw)) : 12;
+    const limit = Number.isFinite(limitRaw) ? Math.min(5000, Math.max(1, limitRaw)) : 12;
     const skip = (page - 1) * limit;
 
     const where = buildWhere(searchParams);

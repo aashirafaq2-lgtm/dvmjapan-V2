@@ -3,11 +3,11 @@ import { Suspense } from "react";
 import InventoryPage from "@/components/inventory/InventoryPage";
 
 export const metadata: Metadata = {
-  title: "Used Japanese Cars for Sale | 50,000+ Vehicles | Buy from Japan Auction",
-  description: "Browse 50,000+ used Japanese cars for sale direct from Japan auctions. Toyota, Honda, Nissan, Suzuki, Mazda & more. Best FOB prices, auction-grade inspections, worldwide shipping to 50+ countries. Search by make, model, year, price & mileage.",
+  title: "Used Japanese Cars for Sale | Live Japan Car Auction",
+  description: "Browse 50,000+ used Japanese cars for sale direct from Japan auctions. Toyota, Honda, Nissan & more. Best FOB prices, verified inspections & global shipping.",
   keywords: ["used Japanese cars for sale", "buy car from Japan", "Japan car auction", "Japanese used vehicles", "Toyota Japan export", "Honda Japan", "cheap cars from Japan", "Japan car import"],
   alternates: {
-    canonical: "/inventory",
+    canonical: "https://www.dvmjapan.com/inventory",
   },
 };
 

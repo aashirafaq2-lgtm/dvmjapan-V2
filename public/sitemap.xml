@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://dvmjapan.com/</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/inventory</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/testimonials</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/blog</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/about</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/contact</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/destinations</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog Posts -->
+  <url>
+    <loc>https://dvmjapan.com/blog/how-to-buy-from-japan-auctions</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/blog/top-5-reliable-japanese-suvs</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dvmjapan.com/blog/import-used-cars-japan-jamaica-guide</loc>
+    <lastmod>2024-06-12</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <!-- Add more dynamic URLs if possible, or keep as static for now -->
+</urlset>

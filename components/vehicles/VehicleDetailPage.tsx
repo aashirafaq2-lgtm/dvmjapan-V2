@@ -17,6 +17,7 @@ import { siteConfig } from "@/lib/site-config";
 import { routes } from "@/config/routes";
 import ShippingCalculator from "./ShippingCalculator";
 import { useCompare } from "@/context/CompareContext";
+import SocialShare from "@/components/common/SocialShare";
 
 interface VehicleDetailPageProps {
   vehicle: Vehicle;
@@ -50,124 +51,94 @@ export default function VehicleDetailPage({ vehicle }: VehicleDetailPageProps) {
   const priceDisplay = fobPrice > 0 ? convertPrice(fobPrice, vehicle.price.currency) : "Ask for Price";
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-6 pb-16">
-      <div className="container-custom">
-        <Breadcrumbs />
+    <div className="min-h-screen bg-[#FDFDFD] pb-20">
+      {/* Top Navigation / Breadcrumbs Area */}
+      <div className="bg-white border-b border-slate-100 py-4 mb-6">
+        <div className="container-custom">
+          <Breadcrumbs />
+        </div>
+      </div>
 
-        {/* Stock & Chassis badges */}
-        <div className="flex flex-wrap items-center gap-2 mt-3 mb-5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Stock No: {vehicle.stockId}
-          </span>
-          {(vehicle as any).chassis && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-200">
-              <Info className="h-3.5 w-3.5" />
-              Chassis: {(vehicle as any).chassis}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold border border-teal-200">
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            Certified Export Ready
-          </span>
+      <div className="container-custom">
+        {/* Header Section: Badge Info */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="px-4 py-2 rounded-xl bg-slate-900 shadow-xl shadow-slate-900/10 border border-slate-800">
+              <span className="text-[10px] font-black text-teal-400 uppercase tracking-widest block leading-none mb-1">Stock Number</span>
+              <span className="text-sm font-bold text-white leading-none">{vehicle.stockId}</span>
+            </div>
+            {(vehicle as any).chassis && (
+              <div className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-sm">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block leading-none mb-1">Chassis ID</span>
+                <span className="text-sm font-bold text-slate-900 leading-none">{(vehicle as any).chassis}</span>
+              </div>
+            )}
+          </div>
+          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-50 border border-teal-100 text-teal-700">
+            <ShieldCheck className="h-4 w-4" />
+            <span className="text-xs font-black uppercase tracking-wider">Certified Export Ready</span>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* ── Left column: image gallery + specs ── */}
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* ── LEFT COLUMN (Visuals & Tabs) ── */}
+          <div className="lg:col-span-8 space-y-8">
 
-            {/* IMAGE GALLERY */}
+            {/* MAIN GALLERY */}
             <motion.div
-              className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
+              className="relative rounded-[32px] overflow-hidden bg-slate-100 shadow-2xl shadow-slate-200"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
             >
-              {/* Main image */}
-              <div className="relative h-[280px] sm:h-[400px] md:h-[480px] bg-slate-900 overflow-hidden">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={selectedImage}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.4 }}
                     className="absolute inset-0"
                   >
                     <WatermarkedImage
                       src={images[selectedImage]}
-                      alt={`${vehicle.make} ${vehicle.model} ${vehicle.year} — image ${selectedImage + 1}`}
+                      alt={vehicle.model}
                       fill
                       className="object-cover"
                     />
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Nav arrows */}
+                {/* Floating Navigation */}
                 {images.length > 1 && (
-                  <>
-                    <button
-                      onClick={prevImage}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition-all z-10"
-                      aria-label="Previous image"
-                    >
-                      <ChevronLeft className="h-5 w-5" />
+                  <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 flex justify-between pointer-events-none">
+                    <button onClick={prevImage} className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center hover:bg-white hover:text-slate-900 transition-all pointer-events-auto">
+                      <ChevronLeft className="h-6 w-6" />
                     </button>
-                    <button
-                      onClick={nextImage}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition-all z-10"
-                      aria-label="Next image"
-                    >
-                      <ChevronRight className="h-5 w-5" />
+                    <button onClick={nextImage} className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center hover:bg-white hover:text-slate-900 transition-all pointer-events-auto">
+                      <ChevronRight className="h-6 w-6" />
                     </button>
-                  </>
+                  </div>
                 )}
 
-                {/* Year badge */}
-                <div className="absolute top-4 left-4 flex gap-2 z-10">
-                  <span className="px-3 py-1 rounded-full bg-white/90 text-slate-900 text-xs font-bold backdrop-blur-sm">
-                    {vehicle.year}
-                  </span>
-                </div>
-
-                {/* Fav + Share */}
-                <div className="absolute top-4 right-4 flex gap-2 z-10">
-                  <button
-                    onClick={() => setIsFavorite(!isFavorite)}
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all backdrop-blur-sm ${isFavorite ? "bg-red-500 text-white" : "bg-white/80 text-slate-600 hover:text-red-500"}`}
-                  >
-                    <Heart className={`h-4 w-4 ${isFavorite ? "fill-current" : ""}`} />
-                  </button>
-                  <button
-                    onClick={() => navigator.share?.({ title: `${vehicle.make} ${vehicle.model} ${vehicle.year}`, url: window.location.href })}
-                    className="w-9 h-9 rounded-xl bg-white/80 text-slate-600 hover:text-teal-600 flex items-center justify-center backdrop-blur-sm"
-                  >
-                    <Share2 className="h-4 w-4" />
-                  </button>
-                </div>
-
-                {/* Image counter */}
-                <div className="absolute bottom-4 right-4 px-2.5 py-1 rounded-full bg-black/50 text-white text-xs font-medium backdrop-blur-sm z-10">
-                  {selectedImage + 1} / {images.length}
+                {/* Gallery Status */}
+                <div className="absolute bottom-6 left-6 px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 text-white text-[10px] font-black uppercase tracking-widest">
+                  View {selectedImage + 1} of {images.length} High-Res Images
                 </div>
               </div>
 
-              {/* Thumbnails */}
+              {/* Thumbnails Bar */}
               {images.length > 1 && (
-                <div className="p-2 bg-slate-50 border-t border-slate-100">
-                  <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none custom-scrollbar">
+                <div className="p-4 bg-white border-t border-slate-100">
+                  <div className="flex gap-3 overflow-x-auto pb-2 custom-scrollbar">
                     {images.map((img, idx) => (
                       <button
                         key={idx}
                         onClick={() => setSelectedImage(idx)}
-                        className={`relative flex-shrink-0 w-20 h-16 sm:w-24 sm:h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx ? "border-teal-500 scale-95 shadow-sm" : "border-transparent opacity-70 hover:opacity-100"}`}
+                        className={`relative flex-shrink-0 w-24 aspect-video rounded-xl overflow-hidden border-2 transition-all ${selectedImage === idx ? "border-teal-600 scale-95 shadow-lg" : "border-transparent opacity-60 hover:opacity-100"}`}
                       >
-                        <WatermarkedImage
-                          src={img}
-                          alt={`Thumbnail ${idx + 1}`}
-                          fill
-                          className="object-cover"
-                        />
+                        <WatermarkedImage src={img} alt="" fill className="object-cover" />
                       </button>
                     ))}
                   </div>
@@ -175,177 +146,175 @@ export default function VehicleDetailPage({ vehicle }: VehicleDetailPageProps) {
               )}
             </motion.div>
 
-            {/* TITLE + PRICE (mobile) */}
-            <motion.div
-              className="lg:hidden p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.08 }}
-            >
-              <p className="text-[10px] font-bold text-teal-600 uppercase tracking-widest mb-1">{vehicle.make}</p>
-              <h1 className="text-xl font-black text-slate-900">{vehicle.make} {vehicle.model}</h1>
-              <div className="mt-3 flex items-end gap-3">
-                <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">FOB Price</p>
-                  <p className="text-2xl font-black text-red-600">{priceDisplay}</p>
+            {/* KEY SPECIFICATIONS GRID */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {specs.map((spec, i) => (
+                <div key={i} className="p-6 rounded-3xl bg-white border border-slate-100 hover:border-teal-200 transition-all group">
+                  <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition-all">
+                    <spec.icon className="h-5 w-5" />
+                  </div>
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{spec.label}</p>
+                  <p className="text-base font-bold text-slate-900">{spec.value}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* DETAILS SECTION */}
+            <div className="space-y-8">
+              {/* Overview */}
+              <div className="p-8 rounded-[32px] bg-white border border-slate-100 shadow-sm">
+                <h2 className="text-xl font-black text-slate-900 mb-6 flex items-center gap-3">
+                  <span className="w-1.5 h-6 bg-teal-500 rounded-full" />
+                  Overview & Description
+                </h2>
+                <div className="prose prose-slate max-w-none">
+                  <p className="text-slate-600 leading-loose text-base font-medium">
+                    {vehicle.description || `This premium ${vehicle.year} ${vehicle.make} ${vehicle.model} has been meticulously inspected by our expert team. It represents the pinnacle of Japanese automotive engineering, offering a perfect blend of performance, reliability, and modern features. Ready for worldwide export with full documentation.`}
+                  </p>
                 </div>
               </div>
-            </motion.div>
 
-            {/* SPECS GRID */}
-            <motion.div
-              className="grid grid-cols-2 sm:grid-cols-3 gap-3"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.12 }}
-            >
-              {specs.map((spec, i) => {
-                const Icon = spec.icon;
-                return (
-                  <div
-                    key={i}
-                    className="p-4 rounded-xl bg-white border border-slate-200 hover:border-teal-300 transition-all hover:shadow-sm group"
-                  >
-                    <Icon className="h-5 w-5 text-teal-500 mb-2.5 group-hover:scale-110 transition-transform" />
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">{spec.label}</p>
-                    <p className="font-bold text-slate-900 text-sm">{spec.value}</p>
+              {/* Features Grid */}
+              {vehicle.features?.length > 0 && (
+                <div className="p-8 rounded-[32px] bg-white border border-slate-100 shadow-sm">
+                  <h2 className="text-xl font-black text-slate-900 mb-8 flex items-center gap-3">
+                    <span className="w-1.5 h-6 bg-teal-500 rounded-full" />
+                    Features & Equipment
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-8">
+                    {vehicle.features.map((f, i) => (
+                      <div key={i} className="flex items-center gap-3 group">
+                        <div className="w-6 h-6 rounded-lg bg-teal-50 flex items-center justify-center text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-all">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                        </div>
+                        <span className="text-sm font-bold text-slate-600 group-hover:text-slate-900 transition-colors uppercase tracking-tight">{f}</span>
+                      </div>
+                    ))}
                   </div>
-                );
-              })}
-            </motion.div>
-
-            {/* DESCRIPTION */}
-            <motion.div
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.18 }}
-            >
-              <h2 className="text-base font-black text-slate-900 mb-3 uppercase tracking-widest">Overview</h2>
-              <p className="text-slate-600 leading-relaxed text-sm">
-                {vehicle.description || `The ${vehicle.year} ${vehicle.make} ${vehicle.model} is a well-maintained vehicle ready for immediate export from Japan. Fully inspected and certified. Global shipping available from major Japanese ports.`}
-              </p>
-            </motion.div>
-
-            {/* FEATURES */}
-            {vehicle.features?.length > 0 && (
-              <motion.div
-                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.22 }}
-              >
-                <h2 className="text-base font-black text-slate-900 mb-4 uppercase tracking-widest">Features & Equipment</h2>
-                <div className="grid grid-cols-2 gap-2">
-                  {vehicle.features.map((f, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm text-slate-600">
-                      <CheckCircle2 className="h-4 w-4 text-teal-500 shrink-0" />
-                      {f}
-                    </div>
-                  ))}
                 </div>
-              </motion.div>
-            )}
+              )}
+            </div>
           </div>
 
-          {/* ── RIGHT SIDEBAR ── */}
-          <div className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+          {/* ── RIGHT COLUMN (Pricing & Actions) ── */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="lg:sticky lg:top-24 space-y-6">
 
-            {/* Title (desktop only) */}
-            <motion.div
-              className="hidden lg:block p-6 rounded-2xl bg-white border border-slate-200 shadow-sm"
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35, delay: 0.08 }}
-            >
-              <p className="text-[10px] font-bold text-teal-600 uppercase tracking-widest mb-1">{vehicle.make}</p>
-              <h1 className="text-xl font-black text-slate-900 leading-tight">{vehicle.make} {vehicle.model}</h1>
-              <p className="text-slate-500 text-sm mt-1">{vehicle.year} · {vehicle.transmission} · {vehicle.engine?.fuel}</p>
-
-              {/* Price block */}
-              <div className="mt-4 p-4 rounded-xl bg-red-50 border border-red-100">
-                <p className="text-[10px] font-bold text-red-400 uppercase tracking-widest mb-1">Total Price (FOB)</p>
-                <p className="text-2xl font-black text-red-600">{convertPrice(vehicle.price.fob, vehicle.price.currency)}</p>
-                {vehicle.price.cif && (
-                  <p className="text-xs text-slate-500 mt-1">CIF estimate: {convertPrice(vehicle.price.cif, vehicle.price.currency)}</p>
-                )}
-              </div>
-            </motion.div>
-
-            {/* CTA block */}
-            <motion.div
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm"
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35, delay: 0.15 }}
-            >
-              <h3 className="text-sm font-black text-slate-900 mb-4">Interested in this vehicle?</h3>
-              <div className="space-y-2.5">
-                <a
-                  href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello, I am interested in ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock ID: ${vehicle.stockId}). Please provide more details.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Chat on WhatsApp
-                </a>
-                <Link
-                  href={`${routes.contact}?vehicle=${vehicle.stockId}&subject=Purchase Inquiry`}
-                  className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm flex items-center justify-center transition-colors"
-                >
-                  Request Purchase Info
-                </Link>
-                <button
-                  onClick={() => inCompare ? removeFromCompare(vehicle.id) : addToCompare(vehicle)}
-                  className={`w-full py-3 rounded-xl border font-bold text-sm flex items-center justify-center gap-2 transition-all ${inCompare ? "bg-teal-50 border-teal-200 text-teal-600" : "border-slate-200 text-slate-700 hover:border-teal-400 hover:text-teal-600"}`}
-                >
-                  <ArrowRightLeft className="h-4 w-4" />
-                  {inCompare ? "Remove from Compare" : "Add to Compare"}
-                </button>
-                <Link
-                  href={`${routes.contact}?vehicle=${vehicle.stockId}`}
-                  className="w-full py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center hover:border-teal-400 hover:text-teal-600 transition-colors"
-                >
-                  Ask a Question
-                </Link>
-              </div>
-              <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-400">
-                <Globe className="h-3.5 w-3.5" />
-                Worldwide shipping available
-              </div>
-            </motion.div>
-
-            {/* Contact */}
-            <motion.div
-              className="p-6 rounded-2xl bg-[#1A1F3C]"
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35, delay: 0.2 }}
-            >
-              <h3 className="text-sm font-black text-white mb-1">Expert Support</h3>
-              <p className="text-xs text-slate-400 mb-5 leading-relaxed">
-                Our team handles inspection reports, export docs, and import guidance.
-              </p>
-              <div className="space-y-3">
-                <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group">
-                  <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-teal-500/50">
-                    <Phone className="h-4 w-4 text-teal-400" />
-                  </div>
-                  <span className="text-xs font-bold tracking-wider">{siteConfig.contact.phone}</span>
-                </a>
-                {siteConfig.contact.emails.map((email) => (
-                  <a key={email} href={`mailto:${email}`}
-                    className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group">
-                    <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-teal-500/50">
-                      <Mail className="h-4 w-4 text-teal-400" />
+              {/* PRIMARY INFOCARD */}
+              <motion.div
+                className="overflow-hidden rounded-[32px] bg-white border border-slate-100 shadow-2xl shadow-slate-200"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+              >
+                <div className="p-8">
+                  <div className="mb-6">
+                    <p className="text-[11px] font-black text-teal-600 uppercase tracking-[0.2em] mb-2">{vehicle.make}</p>
+                    <h1 className="text-3xl font-black text-slate-900 leading-tight mb-2">
+                      {vehicle.make} <br /> {vehicle.model}
+                    </h1>
+                    <div className="flex items-center gap-3 font-bold text-slate-400 text-sm">
+                      <span>{vehicle.year}</span>
+                      <span className="w-1 h-1 rounded-full bg-slate-300" />
+                      <span>{vehicle.transmission}</span>
+                      <span className="w-1 h-1 rounded-full bg-slate-300" />
+                      <span className="uppercase">{vehicle.engine?.fuel}</span>
                     </div>
-                    <span className="text-xs font-bold tracking-wider break-all">{email}</span>
-                  </a>
-                ))}
+                  </div>
+
+                  {/* PRICING BANNER */}
+                  <div className="p-6 rounded-2xl bg-slate-900 text-white mb-8 shadow-xl shadow-slate-900/20">
+                    <p className="text-[10px] font-black text-teal-400 uppercase tracking-widest mb-2 opacity-80">Final FOB Price</p>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-black tracking-tighter text-white">
+                        {priceDisplay}
+                      </span>
+                      <span className="text-teal-400 text-xs font-bold uppercase">USD</span>
+                    </div>
+                    {vehicle.price.cif && (
+                      <div className="mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-[11px] font-bold">
+                        <span className="text-white/60">Estimated CIF</span>
+                        <span className="text-white">{convertPrice(vehicle.price.cif, vehicle.price.currency)}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* CTA BUTTONS */}
+                  <div className="space-y-4">
+                    <a
+                      href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello, I am interested in ${vehicle.year} ${vehicle.make} ${vehicle.model} (Stock ID: ${vehicle.stockId}). Please provide more details.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl bg-[#25D366] text-white font-black text-sm uppercase tracking-widest hover:bg-[#1DA851] transition-all shadow-lg shadow-green-500/20 group"
+                    >
+                      <MessageCircle className="h-5 w-5 group-hover:scale-110 transition-transform" />
+                      WhatsApp Inquiry
+                    </a>
+                    <Link
+                      href={`${routes.contact}?vehicle=${vehicle.stockId}&subject=Purchase Inquiry`}
+                      className="flex items-center justify-center w-full py-4 rounded-2xl bg-teal-600 text-white font-black text-sm uppercase tracking-widest hover:bg-teal-700 transition-all shadow-lg shadow-teal-500/20"
+                    >
+                      Reserve Now
+                    </Link>
+
+                    <div className="pt-2">
+                      <button
+                        onClick={() => inCompare ? removeFromCompare(vehicle.id) : addToCompare(vehicle)}
+                        aria-label={`Add ${vehicle.year} ${vehicle.make} ${vehicle.model} to comparison list`}
+                        className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-[10px] uppercase tracking-widest hover:bg-slate-50 transition-all mb-4"
+                      >
+                        <ArrowRightLeft className="h-3.5 w-3.5" />
+                        {inCompare ? "In Comparison" : "Compare Vehicle"}
+                      </button>
+
+                      <SocialShare title={`${vehicle.year} ${vehicle.make} ${vehicle.model} for Sale | DVM JAPAN`} />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* EXPERT SUPPORT WIDGET */}
+              <div className="p-8 rounded-[32px] bg-slate-900 border border-slate-800 text-white relative overflow-hidden group">
+                <div className="absolute -top-12 -right-12 w-32 h-32 bg-teal-500/10 rounded-full blur-3xl group-hover:bg-teal-500/20 transition-all duration-700" />
+                <div className="relative z-10">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-400">
+                      <Globe className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-black uppercase tracking-widest font-mono">Expert Support</h3>
+                      <p className="text-[10px] font-bold text-slate-400">Japanese Export Concierge</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all">
+                      <Phone className="h-4 w-4 text-teal-400" />
+                      <span className="text-xs font-bold tracking-wider">{siteConfig.contact.phone}</span>
+                    </a>
+                    <a href={`mailto:${siteConfig.contact.emails[0]}`} className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all">
+                      <Mail className="h-4 w-4 text-teal-400" />
+                      <span className="text-xs font-bold tracking-wider truncate">{siteConfig.contact.emails[0]}</span>
+                    </a>
+                  </div>
+
+                  <p className="mt-6 text-[10px] text-slate-500 leading-relaxed font-medium">
+                    Our team provides 24/7 assistance for auction reports, shipping schedules, and import regulations.
+                  </p>
+                </div>
               </div>
-            </motion.div>
+
+              {/* Shipping Calculator Anchor */}
+              <div className="p-6 rounded-[24px] bg-teal-50 border border-teal-100">
+                <div className="flex items-center gap-3 mb-2 text-teal-900">
+                  <Car className="h-5 w-5" />
+                  <span className="text-xs font-black uppercase tracking-widest">Global Shipping</span>
+                </div>
+                <p className="text-[10px] font-bold text-teal-700/70 mb-0 leading-relaxed">
+                  We ship to over 50+ countries. Contact us for a precise CIF quote to your nearest port.
+                </p>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>

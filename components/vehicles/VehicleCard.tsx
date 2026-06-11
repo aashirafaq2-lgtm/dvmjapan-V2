@@ -52,97 +52,108 @@ export default function VehicleCard({
 
   return (
     <motion.div
-      className="card p-0 overflow-hidden group"
-      initial={{ opacity: 0, y: 30 }}
+      className="group relative flex flex-col bg-transparent overflow-visible"
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      whileHover={{ scale: 1.02, y: -5 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
     >
-      {/* Image */}
-      <div className="relative h-48 md:h-56 overflow-hidden bg-dark-800">
-        <WatermarkedImage
-          src={image}
-          alt={`${year} ${make} ${model}`}
-          fill
-          className="group-hover:scale-110 transition-transform duration-500"
-        />
-        {featured && (
-          <div className="absolute top-4 left-4">
-            <Badge variant="info">Featured</Badge>
-          </div>
-        )}
-        {auctionGrade && (
-          <div className="absolute top-4 right-4">
-            <Badge variant="default">Grade {auctionGrade}</Badge>
-          </div>
-        )}
+      {/* Container with shadow transition */}
+      <div className="relative flex flex-col bg-white rounded-[24px] transition-all duration-500 group-hover:shadow-[0_20px_50px_rgba(20,184,166,0.12)]">
 
-        {/* Compare Button */}
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            inCompare ? removeFromCompare(id) : addToCompare(vehicle as any);
-          }}
-          className={`absolute bottom-3 left-3 w-8 h-8 rounded-lg flex items-center justify-center transition-all backdrop-blur-md opacity-0 group-hover:opacity-100 ${inCompare ? "bg-teal-500 text-white" : "bg-white/80 text-slate-600 hover:text-teal-600"}`}
-          title={inCompare ? "Remove from Compare" : "Add to Compare"}
-        >
-          <ArrowRightLeft className="h-4 w-4" />
-        </button>
-      </div>
+        {/* Image Container */}
+        <Link href={routes.vehicleDetail(id)} className="relative block aspect-[4/3] w-full p-2">
+          <div className="relative w-full h-full rounded-[20px] overflow-hidden">
+            <WatermarkedImage
+              src={image}
+              alt={`${year} ${make} ${model}`}
+              fill
+              className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-in-out"
+            />
 
-      {/* Content */}
-      <div className="p-4 md:p-5">
-        {/* Title */}
-        <div className="mb-2">
-          <h3 className="text-base font-bold text-slate-900 mb-0 leading-tight truncate">
-            {year} {make} {model}
-          </h3>
-          {stockId && (
-            <p className="text-[11px] text-slate-700 font-medium">Stock ID: {stockId}</p>
-          )}
-        </div>
+            {/* Soft Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        {/* Specs */}
-        <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 mb-3">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-700">
-            <Calendar className="h-3.5 w-3.5 text-slate-600" />
-            <span>{year}</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-700">
-            <Gauge className="h-3.5 w-3.5 text-slate-600" />
-            <span>{formatMileage(mileage)} km</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-700">
-            <Fuel className="h-3.5 w-3.5 text-slate-600" />
-            <span>{fuelType}</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-700">
-            <MapPin className="h-3.5 w-3.5 text-slate-600" />
-            <span className="truncate">{location}</span>
-          </div>
-        </div>
+            {/* Floating Year Tag */}
+            <div className="absolute top-4 left-4">
+              <div className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-white/50">
+                <span className="text-xs font-black text-slate-900">{year}</span>
+              </div>
+            </div>
 
-        {/* Price */}
-        <div className="mb-2 pt-2 border-t border-slate-100">
-          <div className="text-base font-bold text-red-600">
-            {convertPrice(price, currency)}
-          </div>
-          {condition && (
-            <p className="text-[11px] text-slate-700 mt-0.5">Condition: {condition}</p>
-          )}
-        </div>
+            {/* Premium Price Tag */}
+            <div className="absolute bottom-4 right-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <div className="px-4 py-2 rounded-xl bg-teal-600 text-white shadow-xl shadow-teal-600/20 ring-1 ring-white/20">
+                <span className="text-sm font-black tracking-tight">
+                  {price > 0 ? convertPrice(price, currency) : 'On Request'}
+                </span>
+              </div>
+            </div>
 
-        {/* CTA */}
-        <Link
-          href={routes.vehicleDetail(id)}
-          className="bg-slate-900 hover:bg-slate-800 text-white w-full h-10 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
-        >
-          View Details
-          <ArrowRight className="h-4 w-4" />
+            {/* Auction Grade (if any) */}
+            {auctionGrade && (
+              <div className="absolute top-4 right-4">
+                <div className="w-9 h-9 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/10 flex items-center justify-center text-[10px] font-bold text-white shadow-lg">
+                  {auctionGrade}
+                </div>
+              </div>
+            )}
+          </div>
         </Link>
+
+        {/* Info Content */}
+        <div className="p-5 pt-2">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-black text-teal-600 uppercase tracking-[0.2em] mb-0.5">{make}</span>
+              <h3 className="text-lg font-black text-slate-900 leading-tight group-hover:text-teal-600 transition-colors">
+                {model}
+              </h3>
+            </div>
+          </div>
+
+          {/* Minimal Specs Bar */}
+          <div className="flex items-center gap-3 py-3 border-t border-slate-50 mt-1">
+            <div className="flex items-center gap-1.5 grayscale group-hover:grayscale-0 transition-all">
+              <Gauge className="h-3.5 w-3.5 text-teal-600" />
+              <span className="text-[11px] font-bold text-slate-500 group-hover:text-slate-900 transition-colors">{formatMileage(mileage)}km</span>
+            </div>
+            <div className="w-1 h-1 rounded-full bg-slate-200" />
+            <div className="flex items-center gap-1.5 grayscale group-hover:grayscale-0 transition-all">
+              <Fuel className="h-3.5 w-3.5 text-teal-600" />
+              <span className="text-[11px] font-bold text-slate-500 group-hover:text-slate-900 transition-colors">{fuelType}</span>
+            </div>
+            <div className="w-1 h-1 rounded-full bg-slate-200" />
+            <div className="flex items-center gap-1.5 grayscale group-hover:grayscale-0 transition-all">
+              <MapPin className="h-3.5 w-3.5 text-teal-600" />
+              <span className="text-[11px] font-bold text-slate-500 group-hover:text-slate-900 transition-colors truncate max-w-[60px]">{location.split(',')[0]}</span>
+            </div>
+          </div>
+
+          {/* Quick Action Footer */}
+          <div className="flex items-center justify-between mt-3">
+            <div className="flex items-center gap-2">
+              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Stock ID</span>
+              <span className="text-[9px] font-black text-slate-900 uppercase">{stockId?.replace('MDK-', 'DVM-') || 'DVM-AVAIL'}</span>
+            </div>
+
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                inCompare ? removeFromCompare(id) : addToCompare(vehicle as any);
+              }}
+              className={`flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-all ${inCompare ? "text-teal-600" : "text-slate-400 hover:text-teal-600"}`}
+            >
+              {inCompare ? "Ready" : "Compare"}
+              <ArrowRightLeft className="h-3 w-3" />
+            </button>
+          </div>
+        </div>
       </div>
+
+      {/* Background Decorative Element */}
+      <div className="absolute -inset-2 bg-teal-500/5 rounded-[32px] scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 -z-10" />
     </motion.div>
   );
 }

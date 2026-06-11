@@ -1,12 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { Calendar, User, ArrowRight, Clock } from "lucide-react";
+import { Calendar, ArrowRight } from "lucide-react";
 import { routes } from "@/config/routes";
 import { formatDate } from "@/lib/utils";
-import Badge from "@/components/ui/Badge";
 
 export interface BlogCardProps {
   id: string;
@@ -26,79 +24,56 @@ export default function BlogCard({
   title,
   excerpt,
   image,
-  author,
   publishedAt,
   category,
-  readingTime,
-  featured = false,
 }: BlogCardProps) {
   return (
     <motion.article
-      className="card card-cinematic p-0 overflow-hidden group"
-      initial={{ opacity: 0, y: 30 }}
+      className="bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col h-full"
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      whileHover={{ scale: 1.02, y: -5 }}
     >
-      {/* Image */}
-      <div className="relative h-48 overflow-hidden bg-dark-800">
-        <Image
-          src={image}
-          alt={`${title} - Blog article featured image`}
-          fill
-          className="object-cover object-center group-hover:scale-110 transition-transform duration-500"
-          loading="lazy"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          unoptimized
+      {/* Image with Fallback */}
+      <Link href={routes.blogPost(slug)} className="block relative h-44 overflow-hidden bg-slate-100">
+        <div
+          className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"
+          style={{
+            backgroundImage: `url(${image}), url('https://images.unsplash.com/photo-1492144531280-a511bb1a79f7?q=80&w=800')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
         />
-        {featured && (
-          <div className="absolute top-4 left-4">
-            <Badge variant="info">Featured</Badge>
-          </div>
-        )}
+        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors shadow-[inset_0_0_100px_rgba(0,0,0,0.2)]" />
         {category && (
-          <div className="absolute top-4 right-4">
-            <Badge variant="default">{category}</Badge>
+          <div className="absolute top-3 right-3">
+            <span className="px-2 py-0.5 rounded bg-teal-500 text-[9px] font-black text-white uppercase tracking-widest shadow-lg">
+              {category}
+            </span>
           </div>
         )}
-      </div>
+      </Link>
 
       {/* Content */}
-      <div className="p-4 md:p-5">
-        {/* Meta */}
-        <div className="flex items-center gap-3 text-[11px] text-slate-500 mb-3">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="h-3 w-3" />
-            <span>{formatDate(publishedAt)}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <User className="h-3 w-3" />
-            <span>{author}</span>
-          </div>
-          {readingTime && (
-            <div className="flex items-center gap-1.5">
-              <Clock className="h-3 w-3" />
-              <span>{readingTime} min read</span>
-            </div>
-          )}
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-tight mb-2">
+          <Calendar className="h-3 w-3" />
+          {formatDate(publishedAt)}
         </div>
 
-        {/* Title */}
-        <h3 className="text-sm font-bold text-slate-900 mb-2 group-hover:text-teal-600 transition-colors leading-snug">
+        <h3 className="text-base font-black text-slate-900 mb-2 group-hover:text-teal-600 transition-colors leading-snug line-clamp-2">
           {title}
         </h3>
 
-        {/* Excerpt */}
-        <p className="text-slate-500 text-xs mb-3 line-clamp-3">{excerpt}</p>
+        <p className="text-slate-500 text-[11px] mb-6 line-clamp-3 leading-relaxed flex-1 italic">
+          {excerpt}
+        </p>
 
-        {/* Link */}
         <Link
           href={routes.blogPost(slug)}
-          className="inline-flex items-center gap-1.5 text-teal-600 hover:text-teal-700 font-semibold text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-teal-600 hover:gap-2 font-black text-[10px] uppercase tracking-widest transition-all mt-auto"
         >
-          Read More
-          <ArrowRight className="h-3.5 w-3.5" />
+          Read Article <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </motion.article>

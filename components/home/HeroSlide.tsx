@@ -25,11 +25,11 @@ interface HeroSlideItem {
 const HERO_SLIDES: HeroSlideItem[] = [
   {
     src: "/images/hero/luxury_car.png",
-    alt: "Luxury Japanese car for export - DVM JAPAN",
-    title: "Cars Delivered",
-    subtitle: "Safely from Japan",
-    paragraph: "Fully inspected. Auction-direct. Shipped worldwide.",
-    ctaPrimary: "Browse Cars",
+    alt: "Best Japanese used car exporter to Jamaica and Kenya - DVM JAPAN",
+    title: "DVM JAPAN",
+    subtitle: "Best Site for Japanese Car Export",
+    paragraph: "DVM JAPAN is the #1 trusted site for direct car export from Japan auctions to Jamaica, Kenya, and global markets.",
+    ctaPrimary: "Browse Inventory",
     ctaSecondary: "How It Works",
     ctaPrimaryHref: routes.inventory,
     ctaSecondaryHref: routes.about,
@@ -59,9 +59,9 @@ const HERO_SLIDES: HeroSlideItem[] = [
   {
     src: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80",
     alt: "Certified used cars from Japan - High quality inspection",
-    title: "Quality You Can Trust",
-    subtitle: "Inspected & Ready",
-    paragraph: "Every vehicle graded, documented, and cleared for export.",
+    title: "Used Japanese Cars",
+    subtitle: "Quality Guaranteed",
+    paragraph: "Every vehicle is thoroughly graded, documented, and cleared for global export.",
     ctaPrimary: "View Inventory",
     ctaSecondary: "Contact Us",
     ctaPrimaryHref: routes.inventory,
@@ -191,6 +191,7 @@ export default function HeroSlide() {
               <Magnetic strength={0.2}>
                 <Link
                   href={activeSlide.ctaSecondaryHref}
+                  aria-label={`${activeSlide.ctaSecondary} - Learn about DVM Japan's car export process`}
                   className="inline-flex items-center justify-center gap-3 rounded-full border border-white/30 bg-white/5 backdrop-blur-md px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/50 transition-all"
                 >
                   <PlayCircle className="h-4 w-4" />

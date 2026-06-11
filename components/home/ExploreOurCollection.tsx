@@ -49,6 +49,7 @@ export default function ExploreOurCollection() {
               <p className="text-slate-500 text-sm mb-3 leading-relaxed">{block.emptyMsg}</p>
               <Link
                 href={`${routes.inventory}${block.query}`}
+                rel="nofollow"
                 className="mt-auto text-teal-600 font-semibold text-sm hover:text-teal-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
               >
                 {t('see_more')} <ArrowRight className="h-3.5 w-3.5" />

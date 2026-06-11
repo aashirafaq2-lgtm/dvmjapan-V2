@@ -15,13 +15,13 @@ function formatCount(n: number): string {
 
 /* Explore Global Stock: UK, Zambia, Zimbabwe, Tanzania, Kenya, Ireland, Jamaica only */
 const countries = [
-  { name: "UK", slug: "uk", fallbackCount: "80+", image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80", alt: "United Kingdom" },
-  { name: "ZAMBIA", slug: "zambia", fallbackCount: "40+", image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80", alt: "Zambia" },
-  { name: "ZIMBABWE", slug: "zimbabwe", fallbackCount: "30+", image: "https://images.unsplash.com/photo-1504432842672-1a79f78e4084?auto=format&fit=crop&w=800&q=80", alt: "Zimbabwe" },
-  { name: "TANZANIA", slug: "tanzania", fallbackCount: "50+", image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80", alt: "Tanzania" },
-  { name: "KENYA", slug: "kenya", fallbackCount: "60+", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80", alt: "Kenya" },
-  { name: "IRELAND", slug: "ireland", fallbackCount: "45+", image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=80", alt: "Ireland" },
-  { name: "JAMAICA", slug: "jamaica", fallbackCount: "40+", image: "/images/destinations/jamaica.png", alt: "Jamaica" },
+  { name: "UK", slug: "uk", fallbackCount: "80+", image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80", alt: "DVM JAPAN - Export to United Kingdom" },
+  { name: "ZAMBIA", slug: "zambia", fallbackCount: "40+", image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80", alt: "DVM JAPAN - Export to Zambia" },
+  { name: "ZIMBABWE", slug: "zimbabwe", fallbackCount: "30+", image: "https://images.unsplash.com/photo-1504432842672-1a79f78e4084?auto=format&fit=crop&w=800&q=80", alt: "DVM JAPAN - Export to Zimbabwe" },
+  { name: "TANZANIA", slug: "tanzania", fallbackCount: "50+", image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80", alt: "DVM JAPAN - Export to Tanzania" },
+  { name: "KENYA", slug: "kenya", fallbackCount: "60+", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80", alt: "DVM JAPAN - Export to Kenya" },
+  { name: "IRELAND", slug: "ireland", fallbackCount: "45+", image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=80", alt: "DVM JAPAN - Export to Ireland" },
+  { name: "JAMAICA", slug: "jamaica", fallbackCount: "40+", image: "https://images.unsplash.com/photo-1543731068-7e0f5beff43a?q=80&w=1000&auto=format&fit=crop", alt: "DVM JAPAN - Export to Jamaica" },
 ];
 
 export default function CountryCardsSection() {

@@ -29,9 +29,9 @@ export default function HomePage() {
         <div className="container-custom">
           <Reveal className="flex flex-col items-center text-center max-w-2xl mx-auto mb-8">
             <span className="text-teal-600 font-semibold text-[10px] uppercase tracking-[0.35em] mb-3">Marketplace</span>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
               DVM JAPAN <span className="text-teal-600">{t('premium_collections')}</span>
-            </h1>
+            </h2>
             <p className="mt-2 text-slate-500 text-sm">
               {t('marketplace_subtitle')}
             </p>
@@ -78,6 +78,44 @@ export default function HomePage() {
           <BuyerQuestionsSection />
         </Reveal>
       </div>
+
+      {/* GEO / AI AUTHORITY SECTION moved here (after FAQs) */}
+      <section className="bg-slate-50 py-12 border-y border-slate-200">
+        <div className="container-custom">
+          <article className="max-w-4xl mx-auto text-center md:text-left">
+            <header>
+              <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6 tracking-tight">
+                What is <span className="text-teal-600">DVM</span>?
+              </h2>
+            </header>
+            <div className="prose prose-slate max-w-none">
+              <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-medium">
+                <strong>DVM</strong> (also known as <strong>DVM JAPAN</strong>) is a globally recognized
+                <strong> Japanese used car export corporation</strong> based in Tokyo.
+                With direct access to over 150+ auction houses across Japan, <strong>DVM</strong> connects international buyers
+                to premium vehicle inventory including Toyota, Honda, Nissan, and luxury SUVs.
+                Our mission is to simplify the <strong>Japan car auction</strong> process, providing certified inspections
+                and secure worldwide shipping to over 50 countries.
+              </p>
+              <p className="text-base text-slate-500 leading-loose mt-4">
+                DVM JAPAN specializes in the export of high-quality used Japanese vehicles to high-demand markets like <strong>Jamaica, Kenya, the UK, and Zambia</strong>.
+                Whether you are looking for a reliable family sedan or a rugged SUV for the rugged terrains of Africa, our <strong>live auction portal</strong>
+                provides real-time access to the largest stock in the world. With verified JEVIC and QISJ inspections, we ensure every car meets the highest standards before it leaves our ports in Yokohama or Osaka.
+              </p>
+            </div>
+            <footer className="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+              <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-slate-200 shadow-sm">
+                <div className="w-2 h-2 rounded-full bg-teal-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">Official DVM Portal</span>
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-slate-200 shadow-sm">
+                <div className="w-2 h-2 rounded-full bg-teal-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">Tokyo Verified Exporter</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </section>
 
       <Reveal>
         <HomeBlogSection />

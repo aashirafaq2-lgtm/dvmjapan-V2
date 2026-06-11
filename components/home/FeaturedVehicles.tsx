@@ -232,7 +232,10 @@ export default function FeaturedVehicles({ activeFilters }: { activeFilters?: an
                       >
                         <Heart className="h-3.5 w-3.5" />
                       </button>
-                      <span className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-teal-600 text-white text-[11px] font-semibold group-hover:bg-teal-700 transition-colors">
+                      <span
+                        aria-label={`View details for ${vehicle.make} ${vehicle.model} ${vehicle.year}`}
+                        className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-teal-600 text-white text-[11px] font-semibold group-hover:bg-teal-700 transition-colors"
+                      >
                         View <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>

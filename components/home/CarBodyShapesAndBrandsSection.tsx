@@ -86,6 +86,7 @@ export default function CarBodyShapesAndBrandsSection() {
               <motion.div key={item.bodyType} variants={itemVariants}>
                 <Link
                   href={inventoryWithBodyType(item.bodyType)}
+                  rel="nofollow"
                   className="flex flex-col items-center p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-teal-500/30 transition-all duration-200 group h-full"
                 >
                   <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-white border border-slate-100 mb-3 group-hover:scale-105 transition-transform">
@@ -114,12 +115,13 @@ export default function CarBodyShapesAndBrandsSection() {
               <motion.div key={brand.slug} variants={itemVariants}>
                 <Link
                   href={inventoryWithMake(brand.name)}
+                  rel="nofollow"
                   className="flex flex-col items-center p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-teal-500/30 transition-all duration-200 group h-full"
                 >
                   <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-white border border-slate-200 mb-3 overflow-hidden group-hover:scale-105 transition-transform">
                     <Image
                       src={brand.logoUrl}
-                      alt=""
+                      alt={`${brand.name} logo - Certified Japanese Partner`}
                       width={48}
                       height={48}
                       className="object-contain w-10 h-10 text-slate-700"

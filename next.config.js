@@ -3,6 +3,8 @@ const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**' },
+      { protocol: 'https', hostname: 'images.pexels.com', pathname: '/**' },
+      { protocol: 'https', hostname: 'tpc.googlesyndication.com', pathname: '/**' },
       { protocol: 'https', hostname: 'via.placeholder.com', pathname: '/**' },
       { protocol: 'https', hostname: 'logo.clearbit.com', pathname: '/**' },
       { protocol: 'https', hostname: 'vl.imgix.net', pathname: '/**' },
@@ -10,6 +12,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'res.cloudinary.com', pathname: '/**' },
       { protocol: 'https', hostname: 'app.nobukojapan.com', pathname: '/**' },
       { protocol: 'https', hostname: 'nobukojapan.com', pathname: '/**' },
+      { protocol: 'https', hostname: '**.unsplash.com', pathname: '/**' },
     ],
   },
   typescript: {

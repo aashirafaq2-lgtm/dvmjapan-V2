@@ -216,11 +216,12 @@ export default function HomeSearchHub({ onFilterChange }: { onFilterChange?: (fi
                                         <Link
                                             key={v.id}
                                             href={routes.vehicleDetail(v.id)}
+                                            rel="nofollow"
                                             className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-slate-50 border-b border-slate-50 last:border-0 transition-colors group"
                                             onClick={() => setShowSugg(false)}
                                         >
                                             {v.images?.[0] ? (
-                                                <img src={v.images[0]} alt="" className="w-14 h-10 object-cover rounded-md flex-shrink-0" />
+                                                <img src={v.images[0]} alt={`${v.make} ${v.model} ${v.year} - DVM JAPAN Stock`} className="w-14 h-10 object-cover rounded-md flex-shrink-0" />
                                             ) : (
                                                 <div className="w-14 h-10 bg-slate-100 rounded-md flex-shrink-0 flex items-center justify-center">
                                                     <Car className="h-5 w-5 text-slate-300" />

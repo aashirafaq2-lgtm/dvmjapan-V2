@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -93,6 +93,9 @@ export default function InventoryPage() {
     minCC: "",
     maxCC: "",
   });
+
+  const [limit, setLimit] = useState(100);
+  const observerRef = useRef<HTMLDivElement>(null);
 
   const [apiVehicles, setApiVehicles] = useState<Vehicle[] | null>(null);
   const [apiTotal, setApiTotal] = useState<number | null>(null);
@@ -216,7 +219,7 @@ export default function InventoryPage() {
     else if (sortBy === "mileage") { params.set("sort", "mileage"); params.set("order", "asc"); }
     else { params.set("sort", "createdAt"); params.set("order", "desc"); }
 
-    params.set("limit", "50");
+    params.set("limit", limit.toString());
 
     setLoadingApi(true);
     // Use an AbortController to prevent race conditions
@@ -268,13 +271,35 @@ export default function InventoryPage() {
     filters.maxCC,
     filters.driveType,
     filters.auctionGrade,
-    filters.condition
+    filters.condition,
+    limit
   ]);
 
   const displayVehicles = useMemo(() => {
     if (!apiVehicles) return [];
     return [...apiVehicles];
   }, [apiVehicles]);
+
+  // Infinite Scroll Observer — must be after displayVehicles memo
+  useEffect(() => {
+    const currentCount = apiVehicles?.length ?? 0;
+    if (loadingApi || (apiTotal !== null && currentCount >= apiTotal)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setLimit((prev) => prev + 100);
+        }
+      },
+      { threshold: 0.1, rootMargin: '400px' }
+    );
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [loadingApi, apiTotal, apiVehicles?.length]);
 
   const makes = useMemo(() => {
     if (filterOptions?.makes?.length) return filterOptions.makes;
@@ -466,6 +491,22 @@ export default function InventoryPage() {
                 )}
               </motion.div>
             </AnimatePresence>
+
+            {/* Pagination Sensor */}
+            <div ref={observerRef} className="h-20 flex items-center justify-center mt-12">
+              {loadingApi && (
+                <div className="flex flex-col items-center gap-3">
+                  <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest animate-pulse">Loading more stock...</p>
+                </div>
+              )}
+              {apiTotal && displayVehicles.length >= apiTotal && !loadingApi && (
+                <div className="flex items-center gap-3 py-6 px-8 rounded-2xl bg-slate-50 border border-slate-100">
+                  <Sparkles className="h-5 w-5 text-teal-600" />
+                  <p className="text-sm font-bold text-slate-900 uppercase tracking-tight">You've reached the end of our stock</p>
+                </div>
+              )}
+            </div>
 
             {!loadingApi && displayVehicles.length === 0 && (
               <div className="text-center py-16">

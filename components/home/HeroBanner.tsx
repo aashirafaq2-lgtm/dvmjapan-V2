@@ -9,7 +9,7 @@ export default function HeroBanner() {
     <section className="relative w-full h-[280px] sm:h-[320px] md:h-[380px] bg-slate-200" aria-hidden>
       <Image
         src={HERO_IMAGE}
-        alt=""
+        alt="Japanese Used Car Auction and Export Display - DVM JAPAN"
         fill
         className="object-cover object-center"
         sizes="100vw"

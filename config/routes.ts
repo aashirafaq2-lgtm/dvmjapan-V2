@@ -6,7 +6,7 @@
 export const routes = {
   home: "/",
   inventory: "/inventory",
-  vehicleDetail: (id: string) => `/inventory/${id}`,
+  vehicleDetail: (id: string) => `/vehicles/${id}`,
   destinations: "/destinations",
   countryDetail: (country: string) => `/destinations/${country}`,
   about: "/about",

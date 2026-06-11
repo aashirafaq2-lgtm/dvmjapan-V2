@@ -34,7 +34,7 @@ export default function GlobalHubSection() {
           <div ref={imageRef} className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 order-2 lg:order-1">
             <Image
               src={carImage}
-              alt=""
+              alt="DVM JAPAN Global Logistics and Car Export Hub"
               fill
               className="object-cover object-center scale-110"
               sizes="(max-width: 1024px) 100vw, 50vw"

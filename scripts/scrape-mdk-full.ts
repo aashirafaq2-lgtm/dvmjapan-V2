@@ -149,32 +149,31 @@ async function scrapeVehicleDetails(url: string) {
             if (label.includes('engine')) details.engineSize = value;
             if (label.includes('transmission')) details.transmission = value.includes('Auto') ? 'Automatic' : 'Manual';
             if (label.includes('fuel')) details.fuelType = value;
+            if (label.includes('location') || label.includes('country')) details.location = value;
             if (label.includes('year') && !details.year) details.year = parseInt(value) || 2015;
             if (label.includes('door')) details.doors = parseInt(value) || 4;
         });
 
-        // --- Price (USD — MDK Japan displays prices directly in USD $) ---
+        // --- Price (USD) ---
         let priceUsd = 0;
 
-        // Method 1: Discounted price span (priority)
-        const discountedText = $('span.vehicle-price-discounted').first().text().trim();
-        if (discountedText) {
-            priceUsd = parseInt(discountedText.replace(/[^\d]/g, '')) || 0;
-        }
+        // Try multiple common MDK price selectors
+        const priceSelectors = [
+            'span.vehicle-price-discounted',
+            'span.vehicle-price',
+            '.price-box span',
+            '.current-price',
+            '.fob-price span'
+        ];
 
-        // Method 2: Regular vehicle-price span (non-discounted)
-        if (priceUsd === 0) {
-            const regularPriceText = $('span.vehicle-price').not('.vehicle-price-placeholder').not('.vehicle-price-original').first().text().trim();
-            if (regularPriceText) {
-                priceUsd = parseInt(regularPriceText.replace(/[^\d]/g, '')) || 0;
-            }
-        }
-
-        // Method 3: Original (strikethrough) price as last resort
-        if (priceUsd === 0) {
-            const originalText = $('span.vehicle-price-original').first().text().trim();
-            if (originalText) {
-                priceUsd = parseInt(originalText.replace(/[^\d]/g, '')) || 0;
+        for (const selector of priceSelectors) {
+            const txt = $(selector).first().text().trim();
+            if (txt && txt.includes('$')) {
+                const numeric = parseInt(txt.replace(/[^\d]/g, '')) || 0;
+                if (numeric > 100) {
+                    priceUsd = numeric;
+                    break;
+                }
             }
         }
 
@@ -296,8 +295,8 @@ async function main() {
     console.log(`\nTarget: ${TOTAL_VEHICLES_TO_IMPORT} vehicles | Cloudinary: drm3wgah8 | Watermark: ✓`);
 
     console.log('\n[1/4] Wiping ALL existing vehicle records (Total Cleanup)...');
-    const deleted = await prisma.vehicle.deleteMany({});
-    console.log(`  ✓ Successfully deleted ${deleted.count} old records.`);
+    // const deleted = await prisma.vehicle.deleteMany({});
+    // console.log(`  ✓ Successfully deleted ${deleted.count} old records.`);
 
     // Step 2: Collect vehicle links
     console.log(`\n[2/4] Collecting ${TOTAL_VEHICLES_TO_IMPORT} vehicle URLs...`);
@@ -330,7 +329,7 @@ async function main() {
 
             // Process up to 10 images
             const cloudUrls: string[] = [];
-            const imageList: string[] = (details.images || []).slice(0, 10);
+            const imageList: string[] = (details.images || []).slice(0, 3);
             for (const imgUrl of imageList) {
                 try {
                     const buf = await downloadImage(imgUrl);
@@ -341,17 +340,17 @@ async function main() {
                     // skip bad image
                 }
             }
-            process.stdout.write(`(${cloudUrls.length} imgs) `);
+            process.stdout.write(`($${details.priceUsd}, ${cloudUrls.length} imgs) ✓\n`);
 
             const make = (details.make || 'UNKNOWN').toUpperCase();
-            const stockId = `MDK-${details.stockId}`;
+            const stockId = `DVM-${details.stockId}-${make.slice(0, 3)}`;
 
             await prisma.vehicle.upsert({
                 where: { stockId },
                 update: {
                     price: details.priceUsd || 0,
                     mileage: details.mileage || 0,
-                    images: JSON.stringify(cloudUrls.length > 0 ? cloudUrls : details.images?.slice(0, 10) || []),
+                    images: JSON.stringify(cloudUrls.length > 0 ? cloudUrls : details.images?.slice(0, 3) || []),
                     bodyType: details.bodyType,
                     make,
                     model: details.model || 'Vehicle',
@@ -373,9 +372,9 @@ async function main() {
                     transmission: details.transmission || 'Automatic',
                     bodyType: details.bodyType,
                     color: 'Unknown',
-                    location: 'Japan',
+                    location: details.location || 'Japan',
                     condition: 'Used',
-                    images: JSON.stringify(cloudUrls.length > 0 ? cloudUrls : details.images?.slice(0, 10) || []),
+                    images: JSON.stringify(cloudUrls.length > 0 ? cloudUrls : details.images?.slice(0, 3) || []),
                     description: details.description || '',
                     features: JSON.stringify(details.features || []),
                     chassis: details.chassis,

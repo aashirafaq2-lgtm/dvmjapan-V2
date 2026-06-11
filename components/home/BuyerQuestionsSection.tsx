@@ -62,7 +62,7 @@ export default function BuyerQuestionsSection() {
           <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 hidden lg:block">
             <Image
               src={faqImage}
-              alt=""
+              alt="DVM JAPAN Car Buying and Export Assistance FAQ"
               fill
               className="object-cover object-center"
               sizes="(max-width: 1024px) 0vw, 50vw"

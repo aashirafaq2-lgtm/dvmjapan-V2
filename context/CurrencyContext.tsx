@@ -334,8 +334,8 @@ export const CurrencyProvider = ({ children }: { children: React.ReactNode }) =>
     useEffect(() => {
         const fetchRates = async () => {
             try {
-                // ExchangeRate-API v6 (standard free endpoint)
-                const res = await fetch('https://open.er-api.com/v6/latest/USD');
+                // Using a more robust fetch approach with timestamp to bypass caching
+                const res = await fetch(`https://open.er-api.com/v6/latest/USD?t=${Date.now()}`);
                 const data = await res.json();
 
                 if (data.result === 'success') {
@@ -343,23 +343,28 @@ export const CurrencyProvider = ({ children }: { children: React.ReactNode }) =>
                         ...curr,
                         rate: data.rates[curr.code] || curr.rate
                     }));
-                    setCurrencies(newCurrencies);
-                    setLastUpdated(new Date(data.time_last_update_utc).toLocaleTimeString());
 
-                    // Update selected currency rate if it changed
-                    const updatedSelected = newCurrencies.find(c => c.code === selectedCurrency.code);
-                    if (updatedSelected) setSelectedCurrency(updatedSelected);
+                    setCurrencies(newCurrencies);
+                    setLastUpdated(new Date().toLocaleString()); // Show local update time
+
+                    // Force update selected currency rate
+                    setSelectedCurrency(prev => {
+                        const updated = newCurrencies.find(c => c.code === prev.code);
+                        return updated ? { ...prev, rate: updated.rate } : prev;
+                    });
+
+                    console.log('✅ Live Rates Updated:', new Date().toLocaleTimeString());
                 }
             } catch (error) {
-                console.error('Failed to fetch high-accuracy rates:', error);
+                console.error('❌ Failed to fetch live rates:', error);
             }
         };
 
         fetchRates();
-        // Check every 10 mins for 100% precision
-        const interval = setInterval(fetchRates, 600000);
+        // Update every 1 hour (3600000 ms) is enough for daily accuracy
+        const interval = setInterval(fetchRates, 3600000);
         return () => clearInterval(interval);
-    }, [selectedCurrency.code]);
+    }, []); // Run only once on mount to avoid unnecessary triggers
 
     const setCurrency = (code: string) => {
         const currency = currencies.find(c => c.code === code);

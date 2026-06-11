@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Facebook, Twitter, Instagram, Linkedin, Phone, Mail, MapPin, ArrowRight, Ship } from "lucide-react";
 import { routes } from "@/config/routes";
 import { useSiteConfig } from "@/context/SiteConfigContext";
+import Link from "next/link";
 
 const openingHours = {
   sales: {
@@ -127,35 +128,43 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Column 2: Opening Hours only */}
+            {/* Column 2: Global Export Hub & Opening Hours */}
             <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-widest text-white/70 mb-3">
+                Global Export Hub
+              </h3>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 mb-6">
+                {[
+                  { name: "Jamaica", slug: "jamaica" },
+                  { name: "United Kingdom", slug: "uk" },
+                  { name: "Kenya / Africa", slug: "kenya" },
+                  { name: "Zambia", slug: "zambia" },
+                  { name: "Tanzania", slug: "tanzania" },
+                  { name: "Ireland", slug: "ireland" },
+                ].map((country) => (
+                  <Link
+                    key={country.slug}
+                    href={`/export/${country.slug}`}
+                    className="text-[12px] text-blue-50/80 hover:text-teal-400 transition-colors flex items-center gap-1.5"
+                  >
+                    <div className="w-1 h-1 rounded-full bg-teal-400/50" />
+                    {country.name}
+                  </Link>
+                ))}
+              </div>
+
               <h3 className="text-[11px] font-bold uppercase tracking-widest text-white/70 mb-2">
                 Opening Hours
               </h3>
               <div className="space-y-4">
+                {/* Sale & Service remain here */}
                 <div>
-                  <p className="text-[11px] font-semibold uppercase text-blue-100 mb-1">
+                  <p className="text-[11px] font-semibold uppercase text-blue-100 mb-0.5">
                     {openingHours.sales.title}
                   </p>
-                  <ul className="space-y-0.5">
-                    {openingHours.sales.lines.map((line) => (
-                      <li key={line} className="text-[12px] text-blue-50/90">
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase text-blue-100 mb-1">
-                    {openingHours.service.title}
+                  <p className="text-[11px] text-blue-50/70">
+                    Mon-Fri : 9:00am - 6:00pm (JST)
                   </p>
-                  <ul className="space-y-0.5">
-                    {openingHours.service.lines.map((line) => (
-                      <li key={line} className="text-[12px] text-blue-50/90">
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             </div>
